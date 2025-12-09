@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Adm. Software - Refrescos BT</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+<header>
+    <nav class="nav-bar">
+        <div class="logo-titulo">
+            <img src="Imagenes/Logo.JPG" class="logo">
+            <div class="titulo-texto">
+                <h1>Refrescos BT</h1>
+                <small>Sistema de Monitoreo</small>
+            </div>
+        </div>
+
+        <div class="nav-derecha">
+
+            <!---- Notificaciones ---->
+            <div class="icono-mensaje">
+                ✉
+                <span class="burbuja">4</span>
+            </div>
+
+            <!---- Foto usuario -->
+            <div class="perfil-usuario" id="perfilUsuario">
+                <img src="Imagenes/Usuario.png" class="foto-perfil">
+                <span class="rol">Adm. Software</span>
+            </div>
+
+            <!---- Menu Despleable con opciones ---->
+             <div id="menu-perfil" class="menu-perfil oculto">
+                <a href="#">Confiuración</a>
+                <a href="index.html">Cerrar Sesión</a>
+</div>
+
+        </div>
+    </nav>
+</header>
+
+<!---- Notificaciones despleables ---->
+<div id="panel-notificaciones" class="panel-notificaciones oculto">
+
+    <h3>Alertas de Inventario</h3>
+    
+    <div class="alerta alerta-sistema" onclick="irAMaquina('02')"> 
+        <span class="icono">⚙</span>
+        <div>
+            <strong>Fallo de Sistema - Máquina 02</strong><br>
+            Actualizar Sistema 
+            <small class="tiempo">Hace 5 min</small>
+        </div>
+    </div>
+    
+    <div class="alerta alerta-roja" onclick="irAMaquina('15')"> 
+        <span class="icono">🛑</span>
+        <div>
+            <strong>Stock crítico - Máquina 15</strong><br>
+            Centro Comercial Los Molinos
+            <small class="tiempo">Hace 30 min</small>
+        </div>
+    </div>
+    
+    <div class="alerta alerta-roja" onclick="irAMaquina('08')"> 
+        <span class="icono">🛑</span>
+        <div>
+            <strong>Stock crítico - Máquina 08</strong><br>
+            Centro Comercial San Diego
+            <small class="tiempo">Hace 2 horas</small>
+        </div>
+    </div>
+    
+    <div class="alerta alerta-amarilla" onclick="irAMaquina('05')"> 
+        <span class="icono">⚠️</span>
+        <div>
+            <strong>Stock bajo - Máquina 05</strong><br>
+            Colegio Las Mercedes
+            <small class="tiempo">Hace 12 horas</small>
+        </div>
+    </div>
+</div>
+
+<!-- Panel adm completo -->
+<main class="panel-contenido">
+
+    <h2 class="titulo-panel">Adm. Software </h2>
+    
+    <!-- Tabla con inventario y info de maquinas -->
+    <h3 class="titulo-tabla">Inventario por Máquina Dispensadora - Cantidad Max por Producto 30</h3>
+
+    <table class="tabla-inventario">
+        <thead>
+            <tr>
+                <th>Máquina</th>
+                <th>Ubicación</th>
+                <th>Producto</th>
+                <th>Cantidad</th>
+                <th>Estado</th>
+                <th>Última actualización</th>
+                <th>Actualizar</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td>02</td>
+                <td>CC Santa Fé</td>
+                <td>0</td>
+                <td>0</td>
+                <td class="estado azul"> ⚙ Fallo del sistema</td>
+                <td>Hace 5 min</td>
+                <td><button class="btn-actualizar" onclick="actualizarSistema()">Actualizar sistema</button>
+                </td>
+            </tr>
+            <tr>
+                <td>15</td>
+                <td>CC Los Molinos</td>
+                <td>Coca-Cola</td>
+                <td>05</td>
+                <td class="estado rojo"> 🛑 Stock crítico</td>
+                <td class="fecha">Hace 12 horas</td>  
+                <td><button class="btn-actualizar" onclick="actualizarCantidad(this)">Actualizar</button></td>
+            </tr>
+            <tr>
+                <td>08</td>
+                <td>CC San Diego</td>
+                <td>Agua Cristal</td>
+                <td>02</td>
+                <td class="estado">🛑 Stock crítico</td>
+                <td class="fecha">Hace 15 horas</td>
+                <td><button class="btn-actualizar" onclick="actualizarCantidad(this)">Actualizar</button></td>
+                <td class="fecha"></td>
+            </tr>
+            <tr>
+                <td>05</td>
+                <td>Colegio Las Mercedes</td>
+                <td>Sprite</td>
+                <td>12</td>
+                <td class="estado">⚠️ Stock Bajo</td>
+                <td class="fecha">Hace 22 horas</td>
+                <td><button class="btn-actualizar" onclick="actualizarCantidad(this)">Actualizar</button></td>
+                <td class="fecha"></td>
+            </tr>
+            <tr>
+                <td>12</td>
+                <td>Hospital Santa María</td>
+                <td>Coca-Cola Zero</td>
+                <td>25</td>
+                <td class="estado">🟢 Stock normal</td>
+                <td class="fecha">Hace 15 horas</td>
+                <td><button class="btn-actualizar" onclick="actualizarCantidad(this)">Actualizar</button></td>
+                <td class="fecha"></td>
+            </tr>
+            <tr>
+                <td>11</td>
+                <td>Colegio El Sufragio</td>
+                <td>Fuze Té</td>
+                <td>20</td>
+                <td class="estado">🟢 Stock normal</td>
+                <td class="fecha">Hace 13 horas</td>
+                <td><button class="btn-actualizar" onclick="actualizarCantidad(this)">Actualizar</button></td>
+                <td class="fecha"></td>
+            </tr>
+            <tr>
+                <td>10</td>
+                <td>CC La Central</td>
+                <td>Agua Cristal</td>
+                <td>23</td>
+                <td class="estado">🟢 Stock normal</td>
+                <td class="fecha">Hace 14 horas</td>
+                <td><button class="btn-actualizar" onclick="actualizarCantidad(this)">Actualizar</button></td>
+                <td class="fecha"></td>
+            </tr>
+        </tbody>
+    </table>
+</main>
+
+<footer class="footer">
+    <p>Refrescos BT - Sistema de Monitoreo © 2025</p>
+</footer>
+
+
+<!-- SCRIPT -->
+<script src="script.js"></script>
+
+</body>
+</html>

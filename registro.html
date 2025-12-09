@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrarse - Refrescos BT</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+<header>
+    <nav class="nav-bar">
+        <div class="logo-titulo">
+            <img src="imagenes/Logo.JPG" alt="Logo" class="logo">
+            <div class="titulo-texto">
+                <h1>Refrescos BT</h1>
+                <small>Sistema de Monitoreo</small>
+            </div>
+        </div>
+
+        <div class="nav-enlaces">
+            <a href="index.html">Inicio</a>
+            <a href="registro.html">Registrarse</a>
+            <a href="#">Contacto</a>
+        </div>
+    </nav>
+</header>
+
+<section class="contenedor">
+
+    <!---- Columna izquierda con imagen ---->
+    <div class="imagen-lateral">
+        <img src="imagenes/Maquina.jpg" alt="Máquina">
+    </div>
+
+     <!---- Columna derecha con formulario ---->
+    <form class="formulario" id="formRegistro">
+
+        <h2>Crear Nueva Cuenta</h2>
+
+        <label>Nombre Completo</label>
+        <input type="text" id="nombre" required>
+
+        <label>Correo Electrónico</label>
+        <input type="email" id="correo" required>
+
+        <label>Celular</label>
+        <input type="text" id="celular" required>
+
+        <label>Tipo de Usuario</label>
+        <select id="tipoRegistro" required>
+            <option value="">Seleccione...</option>
+            <option value="proveedor">Proveedor</option>
+            <option value="analista">Analista</option>
+            <option value="admin">Administrador</option>
+        </select>
+
+        <label>Contraseña</label>
+        <input type="password" id="pass1" required>
+
+        <label>Repetir Contraseña</label>
+        <input type="password" id="pass2" required>
+
+        <button type="submit" class="btn-ingresar">Registrarse</button>
+
+        <p class="texto-pequeño">
+            ¿Ya tienes cuenta? <a href="index.html">Inicia Sesión</a>
+        </p>
+
+    </form>
+
+</section>
+
+<footer class="footer">
+    <p>Refrescos BT - Sistema de Monitoreo © 2025</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
